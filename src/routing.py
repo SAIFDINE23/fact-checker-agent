@@ -11,8 +11,12 @@ def route_after_retrieval(state: FactCheckState) -> str:
 
 
 def route_after_critic(state: FactCheckState) -> str:
-    if not state["reasoning_sound"] and state["iteration_count"] < MAX_ITER:
-        return "analysis"
+    if not state.get("grounding_ok", True):
+        return "human_review"
+    if not state["reasoning_sound"]:
+        if state["iteration_count"] < MAX_ITER:
+            return "analysis"
+        return "human_review"
     if state["confidence"] < CONFIDENCE_THRESHOLD or state["verdict"] == "not_enough_evidence":
         return "human_review"
     return END

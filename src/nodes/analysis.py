@@ -1,4 +1,5 @@
 ﻿from src.clients import llm
+from src.guardrails import check_grounding
 from src.schemas import AnalysisResult
 from src.state import FactCheckState
 from src.utils import format_evidence
@@ -27,8 +28,12 @@ def analysis_node(state: FactCheckState) -> dict:
         critique=critique,
     )
     result = analysis_llm.invoke(prompt)
+    grounding_ok = check_grounding(
+        result.verdict, result.justification, state.get("evidence", [])
+    )
     return {
         "verdict": result.verdict,
         "confidence": result.confidence,
         "justification": result.justification,
+        "grounding_ok": grounding_ok,
     }

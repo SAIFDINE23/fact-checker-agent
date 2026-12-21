@@ -3,3 +3,4 @@ langchain-google-genai
 langchain-tavily
 python-dotenv
 pydantic
+pytest

@@ -20,3 +20,5 @@ class FactCheckState(TypedDict, total=False):
     critique_notes: str | None
     iteration_count: int
     human_feedback: str | None
+    flagged_sources: list[str]
+    grounding_ok: bool
